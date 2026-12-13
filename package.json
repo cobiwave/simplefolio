@@ -1,19 +1,39 @@
 {
-  "name": "simplefolio-v2",
-  "private": true,
+  "name": "simplefolio",
   "version": "2.0.0",
+  "private": true,
   "type": "module",
+  "description": "A clean, beautiful and responsive portfolio template for Developers!",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write ."
   },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cobiwave/simplefolio"
+  },
+  "keywords": [],
+  "author": "Jacobo Martinez",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cobiwave/simplefolio/issues"
+  },
+  "homepage": "https://github.com/cobiwave/simplefolio#readme",
   "dependencies": {
-    "gsap": "^3.12.5"
+    "gsap": "^3.15.1",
+    "vanilla-tilt": "^1.8.1"
   },
   "devDependencies": {
-    "sass": "^1.83.4",
-    "typescript": "~5.9.3",
-    "vite": "^7.2.4"
+    "@tailwindcss/vite": "^4.3.5",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
   }
 }

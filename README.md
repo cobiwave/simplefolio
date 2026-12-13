@@ -9,15 +9,12 @@
 
 ## Features
 
-⚡️ Modern UI Design + Smooth Animations\
-⚡️ One Page Layout\
-⚡️ Styled with SCSS (Custom Grid System)\
-⚡️ Fully Responsive\
+⚡️ Modern UI design + scroll reveal animations with GSAP\
+⚡️ One page layout\
+⚡️ Styled with Tailwind CSS v4, no Sass needed\
+⚡️ Fully responsive and accessible (keyboard focus, reduced motion)\
 ⚡️ Valid HTML5 & CSS3\
-⚡️ Built with Vite for Lightning Fast Development\
-⚡️ Smooth Scroll Animations with GSAP\
-⚡️ Custom Vanilla JavaScript Tilt Effect (No external libraries)\
-⚡️ TypeScript Support\
+⚡️ Built with Vite\
 ⚡️ Well organized documentation
 
 To view the demo: **[click here](https://the-simplefolio.netlify.app/)**
@@ -36,13 +33,7 @@ These instructions will get you a copy of the project up and running on your loc
 
 ### Prerequisites 📋
 
-You'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) (which comes with [pnpm](https://pnpm.io/)) installed on your computer.
-
-```
-node@v18.0.0 or higher
-pnpm@v8.0.0 or higher
-git@2.30.1 or higher
-```
+You'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) 22 or higher (which comes with [npm](http://npmjs.com)) installed on your computer. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use` to switch to the version in `.nvmrc`.
 
 ---
 
@@ -61,250 +52,186 @@ $ cd simplefolio/new-version
 $ git remote remove origin
 ```
 
-After that, you can install the dependencies using pnpm:
+Then install the dependencies and start the development server:
 
 ```bash
 # Install dependencies
-$ pnpm install
+$ npm install
 
 # Start the development server
-$ pnpm dev
+$ npm run dev
 ```
 
-Once your server has started, go to `http://localhost:5173/` to see the portfolio locally.
+Once your server has started, go to `http://localhost:5173/` to see the portfolio locally. Changes to the HTML, CSS and JS reload instantly.
 
-### Building for Production
+Other commands:
 
-```bash
-# Build the project
-$ pnpm build
+| Command           | What it does                                   |
+| ----------------- | ---------------------------------------------- |
+| `npm run dev`     | Start the development server                   |
+| `npm run build`   | Build the production site into `dist/`         |
+| `npm run preview` | Serve the production build locally to check it |
+| `npm run format`  | Format all files with Prettier                 |
 
-# Preview the production build
-$ pnpm preview
-```
+<h2 align="center">
+  <img src="https://github.com/cobiwave/gatsby-simplefolio/blob/master/examples/example.png" alt="Simplefolio" width="100%">
+</h2>
 
 ---
+
+## Project structure
+
+```
+index.html                  # All the content of your portfolio
+public/assets/resume.pdf    # Your resume (files linked with <a> go in public/)
+src/
+├── assets/                 # Images: profile picture, project screenshots, favicon
+├── styles.css              # Tailwind import, theme colors and fonts, button styles
+├── main.js                 # Entry point
+├── data/animationConfig.js # Which elements animate on scroll, and how
+└── scripts/                # Scroll animations (GSAP) and tilt effect
+```
 
 ## Template Instructions:
 
 ### Step 1 - STRUCTURE
 
-Go to `index.html` and put your information, there are 4 sections:
+Open `index.html` and put your information. Look for the `Todo` comments. There are 5 sections:
 
 ### (1) Hero Section
 
-- On `.hero-title`, put your custom portfolio title.
-- On `.hero-cta`, put your custom button label.
+- In the `<h1>`, put your custom portfolio title. The `text-gradient` class paints text with the theme gradient.
+- In the `<a>`, put your custom button label.
 
 ```html
-<!-- **** Hero Section **** -->
-<section id="hero" class="jumbotron">
-  <div class="container">
-    <h1 class="hero-title load-hidden">
-      Hi, my name is <span class="text-color-main">Your Name</span>
-      <br />
-      I'm the Unknown Developer.
-    </h1>
-    <p class="hero-cta load-hidden">
-      <a rel="noreferrer" class="cta-btn cta-btn--hero" href="#about">
-        Know more
-      </a>
-    </p>
-  </div>
-</section>
-<!-- /END Hero Section -->
+<h1 class="reveal ..." data-reveal="hero-title">
+  Hi, my name is <span class="text-gradient">Your Name</span>
+  <br />
+  I'm the Unknown Developer.
+</h1>
+<p class="reveal" data-reveal="hero-cta">
+  <a class="btn btn-brand ..." href="#about">Know more</a>
+</p>
 ```
 
 ### (2) About Section
 
-- On `<img>` tag, fill the `src` property with your profile picture path, your picture must be located inside `/public/` folder.
-- On `<p>` tag with class name `.about-wrapper__info-text`, include information about you. I recommend putting 2 paragraphs to work well and a maximum of 3 paragraphs.
-- On last `<a>` tag, include your CV (.pdf) path on `href` property, your resume CV must be located inside `/public/` folder.
+- In the `<img>`, set `src` to your profile picture. Put the picture inside `src/assets/` and reference it as `/src/assets/your-picture.jpg`.
+- In the `<p>` tags, write about yourself. Two paragraphs work best, three at most.
+- Put your resume at `public/assets/resume.pdf`. The "View Resume" button already links to `/assets/resume.pdf`.
 
 ```html
-<!-- **** About Section **** -->
-<section id="about">
-  <div class="container">
-    <h2 class="section-title load-hidden">About me</h2>
-    <div class="row about-wrapper">
-      <div class="col-md-6 col-sm-12">
-        <div class="about-wrapper__image load-hidden">
-          <img
-            alt="Profile Image"
-            class="img-fluid rounded shadow-lg"
-            height="auto"
-            width="300px"
-            src="/profile.jpg"
-            alt="Profile Image"
-          />
-        </div>
-      </div>
-      <div class="col-md-6 col-sm-12">
-        <div class="about-wrapper__info load-hidden">
-          <p class="about-wrapper__info-text">
-            This is where you can describe yourself. The more you describe
-            yourself, the more chances you have!
-          </p>
-          <p class="about-wrapper__info-text">
-            Extra Information about you! like hobbies and your goals.
-          </p>
-          <span class="d-flex mt-3">
-            <a
-              rel="noreferrer"
-              target="_blank"
-              class="cta-btn cta-btn--resume"
-              href="/resume.pdf"
-            >
-              View Resume
-            </a>
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- /END About Section -->
+<img
+  class="w-full max-w-xs rounded-2xl ..."
+  src="/src/assets/profile.jpg"
+  alt="Profile picture"
+/>
+...
+<p class="mb-4 max-w-prose text-lg leading-relaxed">
+  This is where you can describe about yourself...
+</p>
+...
+<a class="btn btn-light" href="/assets/resume.pdf" target="_blank">
+  View Resume
+</a>
 ```
 
 ### (3) Projects Section
 
-- Each project lives inside a `row`.
-- On `<h3>` tag with class name `.project-wrapper__text-title`, include your project title.
-- On `<p>` tag with `lorem ipsum` text, include your project description.
-- On first `<a>` tag, put your project url on `href` property.
-- On second `<a>` tag, put your project repository url on `href` property.
-
----
-
-- Inside `<div>` tag with class name `.project-wrapper__image`, put your project image url on the `src` of the `<img>` and put again your project url in the `href` property of the `<a>` tag.
-- Recommended size for project image (1366 x 767), your project image must be located inside `/public/` folder.
+- Each project is an `<article>`. Copy one to add a project, delete one to remove it.
+- In the `<h3>`, put your project title, and in the `<p>`, its description.
+- In the "See Live" `<a>`, put your project URL. In the "Source Code" `<a>`, put your repository URL.
+- In the image `<a>`, put your project URL again, and set the `<img>` `src` to your screenshot inside `src/assets/`. Recommended size: 1366 x 767.
 
 ```html
-<!-- **** Projects Section **** -->
-<section id="projects">
-  ...
-  <!-- Notice: each .row is a project -->
-  <div class="row">
-    <div class="col-lg-4 col-sm-12">
-      <div class="project-wrapper__text load-hidden">
-        <h3 class="project-wrapper__text-title">Project Title</h3>
-        <div>
-          <p class="mb-4">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Excepturi
-            neque, ipsa animi maiores repellendus distinctio aperiam earum dolor
-            voluptatum consequatur blanditiis inventore debitis fuga numquam
-            voluptate ex architecto itaque molestiae.
-          </p>
-        </div>
-        <a
-          rel="noreferrer"
-          target="_blank"
-          class="cta-btn cta-btn--hero"
-          href="#!"
-        >
-          See Live
-        </a>
-        <a
-          rel="noreferrer"
-          target="_blank"
-          class="cta-btn text-color-main"
-          href="#!"
-        >
-          Source Code
-        </a>
-      </div>
-    </div>
-    <div class="col-lg-8 col-sm-12">
-      <div class="project-wrapper__image load-hidden">
-        <a rel="noreferrer" href="#!" target="_blank">
-          <div
-            data-tilt
-            data-tilt-max="4"
-            data-tilt-glare="true"
-            data-tilt-max-glare="0.5"
-            class="thumbnail rounded js-tilt"
-          >
-            <img
-              alt="Project Image"
-              class="img-fluid"
-              src="/project.jpg"
-            />
-          </div>
-        </a>
-      </div>
+<article class="grid items-center gap-10 lg:grid-cols-12">
+  <div class="reveal text-left lg:col-span-5" data-reveal="project-text">
+    <h3 class="...">Project Title</h3>
+    <p class="...">Describe the project...</p>
+    <div class="flex flex-wrap items-center gap-4">
+      <a class="btn btn-brand" href="#!" target="_blank">See Live</a>
+      <a class="..." href="#!" target="_blank">Source Code</a>
     </div>
   </div>
-  <!-- /END Project -->
-  ...
-</section>
+  <div class="reveal lg:col-span-7" data-reveal="project-image">
+    <a class="block rounded-2xl" href="#!" target="_blank">
+      <div
+        class="js-tilt ..."
+        data-tilt
+        data-tilt-max="4"
+        data-tilt-glare="true"
+      >
+        <img class="block w-full" src="/src/assets/project.jpg" alt="..." />
+      </div>
+    </a>
+  </div>
+</article>
 ```
 
 ### (4) Contact Section
 
-- On `<p>` tag with class name `.contact-wrapper__text`, include some custom call-to-action message.
-- On `<a>` tag, put your email address on `href` property.
+- In the `<p>`, write a call-to-action message.
+- In the `<a>`, put your email address in `href` (keep the `mailto:` prefix).
 
 ```html
-<!-- **** Contact Section **** -->
-<section id="contact">
-  <div class="container">
-    <h2 class="section-title">Contact</h2>
-    <div class="contact-wrapper load-hidden">
-      <p class="contact-wrapper__text">[Put your call to action here]</p>
-      <a
-        rel="noreferrer"
-        target="_blank"
-        class="cta-btn cta-btn--resume"
-        href="mailto:example@email.com"
-        >Call to Action</a
-      >
-    </div>
-  </div>
-</section>
-<!-- /END Contact Section -->
+<div class="reveal" data-reveal="contact">
+  <p class="...">[Put your call to action here]</p>
+  <a class="btn btn-light ..." href="mailto:example@email.com"
+    >Call to Action</a
+  >
+</div>
 ```
 
 ### (5) Footer Section
 
-- Put your Social Media URL on each `href` attribute of the `<a>` tags.
-- If you have an additional Social Media account different than Twitter, LinkedIn, or GitHub, go to [Font Awesome Icons](https://fontawesome.com/v4.7.0/icons/) and search for the icon's class name you are looking for.
-- You can delete or add as many `<a>` tags as you want.
+- Put your social media URLs in the `href` of each `<a>` inside the `<ul>`.
+- Icons are inline SVGs. To add a different network, copy an `<li>`, change its `aria-label`, and replace the `<svg>` with the icon you want, for example from [Font Awesome](https://fontawesome.com/search?o=r&ic=free&s=brands) or [Simple Icons](https://simpleicons.org/). Keep `fill="currentColor"` so it stays white.
 
 ```html
-<footer class="footer navbar-static-bottom">
-  ...
-  <div class="social-links">
-    <a href="#!" target="_blank">
-      <i class="fa fa-twitter fa-inverse"></i>
-    </a>
-    <a href="#!" target="_blank">
-      <i class="fa fa-linkedin fa-inverse"></i>
-    </a>
-    <a href="#!" target="_blank">
-      <i class="fa fa-github fa-inverse"></i>
-    </a>
-  </div>
-  ...
-</footer>
+<li>
+  <a class="..." href="#!" target="_blank" aria-label="GitHub">
+    <svg
+      class="size-7"
+      viewBox="0 0 512 512"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="..." />
+    </svg>
+  </a>
+</li>
 ```
 
 ### Step 2 - STYLES
 
-Change the color theme of the website - (choose 2 colors to create a gradient)
+Change the color theme of the website (choose 2 colors to create a gradient).
 
-Go to `src/styles/abstracts/_variables.scss` and only change the values for these variables `$primary-color` and `$secondary-color` with your preferred HEX color.
+Open `src/styles.css` and change `--color-primary` and `--color-secondary` in the `@theme` block. Every gradient, button and accent uses them. If you want some gradient inspiration, check [UI Gradients](https://uigradients.com/#BrightVault).
 
-If you want to get some gradients inspiration I highly recommend you to check this website [UI Gradient](https://uigradients.com/#BrightVault)
-
-```scss
-// Default values
-$primary-color: #02aab0;
-$secondary-color: #00cdac;
+```css
+@theme {
+  --color-primary: #02aab0;
+  --color-secondary: #00cdac;
+  --color-ink: #272341; /* headings */
+  --color-body: #4b4763; /* project descriptions */
+  --color-night: #24212f; /* footer */
+  ...
+}
 ```
 
-### Step 3 - ANIMATIONS (Optional)
+To change the font, update `--font-sans` in the same block and the Google Fonts `<link>` in `index.html`.
 
-You can customize the GSAP animations by modifying the configuration in `src/scripts/scrollAnimations.ts`. Adjust timing, easing, and other animation properties to match your preferences.
+Everything else is styled with [Tailwind CSS](https://tailwindcss.com/docs) classes directly in `index.html`.
+
+### Step 3 - ANIMATIONS (optional)
+
+Elements with the `reveal` class fade in when you scroll to them, using [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/). Their `data-reveal` attribute links them to a setting in `src/data/animationConfig.js`, where you can change the delay and the direction each one comes from:
+
+```js
+{ name: "project-image", delay: 0.3, origin: { desktop: "right", mobile: "bottom" } },
+```
+
+Visitors who turn on "reduce motion" in their system settings see all content right away, without animations.
 
 ---
 
@@ -312,7 +239,9 @@ You can customize the GSAP animations by modifying the configuration in `src/scr
 
 Once you finish your setup, you need to put your website online!
 
-I highly recommend using [Netlify](https://netlify.com) or [Vercel](https://vercel.com) because they are super easy and free.
+I highly recommend [Netlify](https://netlify.com) because it is super easy. Import your repository and Netlify reads the build settings from `netlify.toml` (`npm run build`, publishing `dist/`) and the Node version from `.nvmrc`.
+
+Any static host works too: run `npm run build` and upload the `dist/` folder.
 
 ### Deploy to Netlify
 
@@ -336,22 +265,11 @@ $ vercel
 
 ## Technologies used 🛠️
 
-- [Vite](https://vitejs.dev/) - Next Generation Frontend Tooling
-- [TypeScript](https://www.typescriptlang.org/) - JavaScript with syntax for types
-- [GSAP](https://greensock.com/gsap/) - Professional-grade JavaScript animation
-- [Sass](https://sass-lang.com/documentation) - CSS extension language
-- Custom Vanilla JavaScript Tilt Effect - No external dependencies
-
-## Differences from v1
-
-This version includes several improvements over the original:
-
-- ⚡️ **Vite instead of Parcel** - Much faster development and build times
-- 🎨 **No Bootstrap** - Lightweight custom grid system
-- 🎭 **GSAP instead of ScrollReveal** - More powerful and flexible animations
-- 🎯 **Custom Tilt Effect** - No vanilla-tilt dependency, pure TypeScript implementation
-- 📦 **TypeScript** - Better developer experience with type safety
-- 🚫 **No jQuery or Popper.js** - Modern vanilla JavaScript only
+- [Vite](https://vite.dev/) - Build tool and dev server
+- [Tailwind CSS v4](https://tailwindcss.com/) - Utility-first CSS framework
+- [GSAP + ScrollTrigger](https://gsap.com/) - Scroll animations
+- [Vanilla-tilt.js](https://micku7zu.github.io/vanilla-tilt.js/) - Tilt effect on project images
+- [Font Awesome Free](https://fontawesome.com/) - Social icons (CC BY 4.0)
 
 ## Authors
 
