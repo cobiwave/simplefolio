@@ -1,12 +1,18 @@
 {
   "name": "simplefolio",
-  "version": "1.0.1",
-  "private": "true",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
   "description": "A clean, beautiful and responsive portfolio template for Developers!",
-  "source": "src/index.html",
   "scripts": {
-    "start": "parcel",
-    "build": "parcel build"
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=22"
   },
   "repository": {
     "type": "git",
@@ -19,16 +25,15 @@
     "url": "https://github.com/cobiwave/simplefolio/issues"
   },
   "homepage": "https://github.com/cobiwave/simplefolio#readme",
-  "devDependencies": {
-    "@parcel/transformer-sass": "^2.16.4",
-    "parcel": "^2.16.4",
-    "prettier": "^2.8.1"
-  },
   "dependencies": {
-    "@popperjs/core": "^2.11.6",
-    "bootstrap": "^5.2.3",
-    "jquery": "^3.6.3",
-    "popper.js": "^1.16.1",
-    "vanilla-tilt": "^1.8.0"
+    "gsap": "^3.15.1",
+    "vanilla-tilt": "^1.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
   }
 }
