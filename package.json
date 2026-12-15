@@ -12,7 +12,7 @@
     "format": "prettier --write ."
   },
   "engines": {
-    "node": "22.13.0"
+    "node": "24.24.0"
   },
   "repository": {
     "type": "git",
