@@ -17,7 +17,7 @@ Node 22+ (`.nvmrc`). Netlify reads `.nvmrc` and `netlify.toml`, so changing the 
 - `src/styles.css`: the only stylesheet. `@theme` tokens (colors, font), `@utility` helpers (`bg-brand`, `text-gradient`), base styles, and button components (`.btn`, `.btn-brand`, `.btn-light`).
 - `src/main.js`: entry point.
 - `src/data/animationConfig.js`: reveal animation settings, keyed by `data-reveal`.
-- `src/scripts/scrollAnimations.js`: GSAP ScrollTrigger reveals. `src/scripts/tiltAnimation.js`: vanilla-tilt.
+- `src/scripts/scrollAnimations.js`: GSAP ScrollTrigger reveals.
 - `src/assets/`: images referenced from HTML as `/src/assets/...`, so Vite hashes them.
 - `public/`: files linked with `<a href>` (e.g. `/assets/resume.pdf`). Vite does not process `<a href>`, so these must live here.
 
@@ -28,11 +28,11 @@ Node 22+ (`.nvmrc`). Netlify reads `.nvmrc` and `netlify.toml`, so changing the 
 - Tailwind v4 syntax: CSS-first config, no `tailwind.config.js`; `bg-linear-*` gradients; arbitrary properties like `lg:[clip-path:...]`.
 - Layout is mobile-first. The diagonal section cuts (`clip-path`) and overlapping negative margins on `#about`, `#projects` and `#contact` apply from `lg:` up and depend on each other: change them together.
 - Animations: mark elements with `class="reveal" data-reveal="<name>"` and add `<name>` to `animationConfig.js`. Don't call GSAP from elsewhere. `.js .reveal` starts hidden (the class `js` is set by an inline script in `<head>`); GSAP reveals with `autoAlpha`.
-- Always respect `prefers-reduced-motion`: the reveal code shows everything at once, and tilt is skipped.
+- Always respect `prefers-reduced-motion`: the reveal code shows everything at once.
 - Accessibility: keep visible `:focus-visible` styles, `aria-label` on icon-only links, `alt` text and `width`/`height` on images.
 - Icons are inline SVGs (Font Awesome Free, CC BY 4.0; keep the attribution comment in the footer).
 
 ## Verifying a change
 
 1. `npm run build` passes with no warnings, and `npx prettier --check .` passes.
-2. `npm run preview` and check the page in a browser at ~390px, ~820px and ~1280px wide: every section shows, reveals fire once on scroll, tilt works on project images, `/assets/resume.pdf` opens, no console errors.
+2. `npm run preview` and check the page in a browser at ~390px, ~820px and ~1280px wide: every section shows, reveals fire once on scroll, `/assets/resume.pdf` opens, no console errors.

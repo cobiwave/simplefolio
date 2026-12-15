@@ -89,7 +89,7 @@ src/
 ├── styles.css              # Tailwind import, theme colors and fonts, button styles
 ├── main.js                 # Entry point
 ├── data/animationConfig.js # Which elements animate on scroll, and how
-└── scripts/                # Scroll animations (GSAP) and tilt effect
+└── scripts/                # Scroll animations (GSAP)
 ```
 
 ## Template Instructions:
@@ -155,12 +155,7 @@ Open `index.html` and put your information. Look for the `Todo` comments. There 
   </div>
   <div class="reveal lg:col-span-7" data-reveal="project-image">
     <a class="block rounded-2xl" href="#!" target="_blank">
-      <div
-        class="js-tilt ..."
-        data-tilt
-        data-tilt-max="4"
-        data-tilt-glare="true"
-      >
+      <div class="...">
         <img class="block w-full" src="/src/assets/project.jpg" alt="..." />
       </div>
     </a>
@@ -253,7 +248,6 @@ Any static host works too: run `npm run build` and upload the `dist/` folder.
 - [Vite](https://vite.dev/) - Build tool and dev server
 - [Tailwind CSS v4](https://tailwindcss.com/) - Utility-first CSS framework
 - [GSAP + ScrollTrigger](https://gsap.com/) - Scroll animations
-- [Vanilla-tilt.js](https://micku7zu.github.io/vanilla-tilt.js/) - Tilt effect on project images
 - [Font Awesome Free](https://fontawesome.com/) - Social icons (CC BY 4.0)
 
 ## Authors
