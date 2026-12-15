@@ -24,6 +24,14 @@ export const motion = {
   },
 };
 
+// Smooth wheel scrolling (Lenis). Set to `false` to use the browser's own.
+// Off for touch screens and for people who prefer reduced motion.
+export const smoothScroll = {
+  lerp: 0.1, // share of the remaining distance covered each frame: lower is smoother
+  // In-page links (#about, #top): a fixed-length glide that starts and ends soft.
+  jump: { duration: 1.4, ease: "power3.inOut" },
+};
+
 export const reveals = {
   "hero-title": { effect: "words", delay: 0.2 },
   "hero-cta": { effect: "up", delay: 0.5 },

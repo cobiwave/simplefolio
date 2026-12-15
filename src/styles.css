@@ -51,6 +51,30 @@
     }
   }
 
+  /* Smooth scrolling (Lenis, see scrollAnimations.js). Lenis does the easing,
+     so the browser's own smooth scroll is turned off while it runs. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  /* Add data-lenis-prevent to boxes that scroll on their own (code, modals). */
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
   ::selection {
     background-color: var(--color-ink);
     color: var(--color-paper);

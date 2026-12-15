@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -54,6 +55,48 @@ function createEffects(motion) {
   };
 }
 
+// Smooth wheel scrolling on top of the native scroll (sticky, scrollbar and
+// find-in-page keep working). Touch screens keep their native scroll.
+// Lenis runs on GSAP's ticker, so there is one animation loop for both.
+// Returns a cleanup function.
+function initSmoothScroll({ jump, ...options }) {
+  const lenis = new Lenis(options);
+  const jumpEase = gsap.parseEase(jump.ease);
+  const raf = (time) => lenis.raf(time * 1000);
+
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(raf);
+  gsap.ticker.lagSmoothing(0); // no jump after a slow frame
+
+  // In-page links (href="#about") glide to their target, then move focus to it
+  // like a native jump would. "#!" placeholders are left alone.
+  function onClick(event) {
+    const link = event.target.closest('a[href^="#"]');
+    const id = link?.getAttribute("href").slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+
+    event.preventDefault();
+    history.pushState(null, "", `#${id}`);
+    lenis.scrollTo(target, {
+      duration: jump.duration,
+      easing: jumpEase,
+      onComplete: () => {
+        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      },
+    });
+  }
+  document.addEventListener("click", onClick);
+
+  return () => {
+    document.removeEventListener("click", onClick);
+    gsap.ticker.remove(raf);
+    gsap.ticker.lagSmoothing(500, 33); // GSAP's default
+    lenis.destroy();
+  };
+}
+
 // Groups elements by their closest data-reveal-group (or by themselves).
 function groupByTrigger(elements) {
   const groups = new Map();
@@ -65,7 +108,7 @@ function groupByTrigger(elements) {
   return groups;
 }
 
-export default function initScrollAnimations(reveals, motion) {
+export default function initScrollAnimations(reveals, motion, smoothScroll) {
   const effects = createEffects(motion);
   const mm = gsap.matchMedia();
 
@@ -75,6 +118,8 @@ export default function initScrollAnimations(reveals, motion) {
   });
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const stopSmoothScroll = smoothScroll && initSmoothScroll(smoothScroll);
+
     const elements = gsap.utils.toArray("[data-reveal]");
 
     for (const [trigger, group] of groupByTrigger(elements)) {
@@ -95,6 +140,8 @@ export default function initScrollAnimations(reveals, motion) {
         effects[effect](tl, el, position);
       });
     }
+
+    return () => stopSmoothScroll?.();
   });
 
   // Fonts and images change the layout after load; recalculate trigger positions.
