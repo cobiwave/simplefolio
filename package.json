@@ -26,8 +26,7 @@
   },
   "homepage": "https://github.com/cobiwave/simplefolio#readme",
   "dependencies": {
-    "gsap": "^3.15.1",
-    "vanilla-tilt": "^1.8.1"
+    "gsap": "^3.15.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
