@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <!-- Placeholder: replace with a 16:10 screenshot, 1600 × 1000 px or larger -->
+  <rect width="1600" height="1000" fill="#e3e3de"/>
+  <path d="M0 0L1600 1000M1600 0L0 1000" stroke="#d6d6d0" stroke-width="2"/>
+  <rect x="610" y="462" width="380" height="76" fill="#e3e3de"/>
+  <text x="800" y="512" fill="#6e6e6a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" letter-spacing="2.5" text-anchor="middle">16:10 · 1600 × 1000</text>
+</svg>
