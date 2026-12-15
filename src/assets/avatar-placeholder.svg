@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <!-- Placeholder: replace with a 4:5 portrait photo, 1200 × 1500 px -->
+  <rect width="1200" height="1500" fill="#e3e3de"/>
+  <path d="M0 0L1200 1500M1200 0L0 1500" stroke="#d6d6d0" stroke-width="2"/>
+  <rect x="440" y="712" width="320" height="76" fill="#e3e3de"/>
+  <text x="600" y="762" fill="#6e6e6a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" letter-spacing="2.5" text-anchor="middle">4:5 · 1200 × 1500</text>
+</svg>

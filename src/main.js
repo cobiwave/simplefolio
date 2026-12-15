@@ -1,4 +1,5 @@
 import initScrollAnimations from "./scripts/scrollAnimations";
-import { revealTargets, defaults } from "./data/animationConfig";
+import { reveals, motion } from "./data/animationConfig";
 
-initScrollAnimations(revealTargets, defaults);
+// Wait for the web fonts, so headings are split into words at their final size.
+document.fonts.ready.then(() => initScrollAnimations(reveals, motion));
