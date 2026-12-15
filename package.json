@@ -12,7 +12,7 @@
     "format": "prettier --write ."
   },
   "engines": {
-    "node": ">=22"
+    "node": "22.13.0"
   },
   "repository": {
     "type": "git",
@@ -26,13 +26,13 @@
   },
   "homepage": "https://github.com/cobiwave/simplefolio#readme",
   "dependencies": {
-    "gsap": "^3.15.1"
+    "gsap": "3.15.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "prettier": "^3.10.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "^4.3.5",
-    "vite": "^8.4.2"
+    "@tailwindcss/vite": "4.3.5",
+    "prettier": "3.10.2",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.2"
   }
 }
