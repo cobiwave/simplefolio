@@ -1,44 +1,49 @@
-// Reveal-on-scroll settings for every element with class="reveal".
+// Reveal-on-scroll settings. Mark an element with data-reveal="<name>" and
+// add <name> to `reveals` below.
 //
-// Each entry matches elements by their data-reveal attribute.
-//   delay:   seconds to wait once the element enters the viewport
-//   origin:  where the element comes from: "left", "right", "bottom" or "none" (fade only).
-//            Use { desktop, mobile } to pick a different origin below 768px.
+// Elements inside the same data-reveal-group play as one sequence when the
+// group scrolls into view. An element outside any group plays on its own.
+//
+// Every effect enters from below:
+//   "up"       fades in while rising
+//   "stagger"  its children rise one after another
+//   "words"    each word rises from behind a mask (for headings)
+//   "image"    wipes up from the bottom edge while the image settles from a zoom
+//
+// delay: seconds after the previous element of its group starts. For the first
+// element of a group, seconds after the group enters the viewport.
 
-export const defaults = {
-  duration: 1,
-  distance: 30, // px travelled from the origin
-  ease: "expo.out",
-  start: "top 85%", // when the element's top reaches 85% of the viewport height
+export const motion = {
+  duration: 1.2,
+  ease: "expo.out", // fast start, long soft landing
+  start: "top 75%", // when the group's top reaches 75% of the viewport height
+  distance: 24, // px that "up" and "stagger" elements rise
+  stagger: {
+    words: 0.08, // between words of a "words" reveal
+    items: 0.1, // between children of a "stagger" reveal
+  },
 };
 
-export const revealTargets = [
-  {
-    name: "hero-title",
-    delay: 0.3,
-    origin: { desktop: "left", mobile: "bottom" },
-  },
-  {
-    name: "hero-cta",
-    delay: 0.6,
-    origin: { desktop: "left", mobile: "bottom" },
-  },
-  { name: "section-title", delay: 0.1, origin: "none" },
-  { name: "about-image", delay: 0.2, origin: "bottom" },
-  {
-    name: "about-info",
-    delay: 0.4,
-    origin: { desktop: "left", mobile: "bottom" },
-  },
-  {
-    name: "project-text",
-    delay: 0.1,
-    origin: { desktop: "left", mobile: "bottom" },
-  },
-  {
-    name: "project-image",
-    delay: 0.3,
-    origin: { desktop: "right", mobile: "bottom" },
-  },
-  { name: "contact", delay: 0.2, origin: "bottom" },
-];
+// Smooth wheel scrolling (Lenis). Set to `false` to use the browser's own.
+// Off for touch screens and for people who prefer reduced motion.
+export const smoothScroll = {
+  lerp: 0.1, // share of the remaining distance covered each frame: lower is smoother
+  // In-page links (#about, #top): a fixed-length glide that starts and ends soft.
+  jump: { duration: 1.4, ease: "power3.inOut" },
+};
+
+export const reveals = {
+  "hero-title": { effect: "words", delay: 0.2 },
+  "hero-cta": { effect: "up", delay: 0.5 },
+
+  "section-label": { effect: "up" },
+  "section-intro": { effect: "words", delay: 0.2 },
+
+  "about-image": { effect: "image" },
+  "about-text": { effect: "stagger", delay: 0.3 },
+
+  "project-image": { effect: "image" },
+  "project-text": { effect: "stagger", delay: 0.3 },
+
+  "contact-cta": { effect: "up", delay: 0.5 },
+};

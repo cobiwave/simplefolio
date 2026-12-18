@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="/src/styles.css" />
     <script type="module" src="/src/main.js"></script>
@@ -42,62 +42,77 @@
   </head>
 
   <!-- Todo: read the following HTML Todos to create your stunning portfolio website -->
-  <body class="font-sans text-ink antialiased" id="top">
+  <body class="bg-paper font-sans text-ink antialiased md:text-lg" id="top">
     <!-- **** Hero Section **** -->
-    <section id="hero" class="flex min-h-svh items-center bg-white px-6 py-20">
-      <div class="mx-auto w-full max-w-6xl text-center md:text-left">
+    <section
+      id="hero"
+      class="flex min-h-svh items-center px-6 py-20 md:px-10 lg:px-16"
+    >
+      <div
+        class="mx-auto w-full max-w-7xl text-center md:text-left"
+        data-reveal-group
+      >
+        <!-- Todo: put your name and title here -->
         <h1
-          class="reveal mb-10 text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.1] font-extrabold tracking-tight"
+          class="mb-10 text-display font-bold tracking-[-0.02em]"
           data-reveal="hero-title"
         >
-          Hi, my name is <span class="text-gradient">Your Name</span>
-          <br />
-          I'm the Unknown Developer.
+          I'm ( Your name here )
         </h1>
-        <p class="reveal" data-reveal="hero-cta">
-          <a class="btn btn-brand text-lg md:text-xl" href="#about"
-            >Know more</a
-          >
+        <p data-reveal="hero-cta">
+          <a class="btn btn-brand text-lg" href="#about">About me</a>
         </p>
       </div>
     </section>
     <!-- /END Hero Section -->
 
     <!-- **** About Section **** -->
-    <section
-      id="about"
-      class="on-brand bg-brand px-6 py-20 text-white lg:pb-[12%] lg:[clip-path:polygon(0_0,100%_0,100%_80%,0_100%)]"
-    >
-      <div class="mx-auto max-w-6xl">
-        <h2
-          class="reveal mb-14 text-center text-4xl font-extrabold tracking-tight md:text-5xl"
-          data-reveal="section-title"
+    <section id="about" class="px-6 py-24 md:px-10 lg:px-16 lg:py-40">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal-group>
+          <h2
+            class="text-caption uppercase lg:col-span-3"
+            data-reveal="section-label"
+          >
+            <span class="text-muted">(01)</span> About me
+          </h2>
+          <!-- Todo: one sentence that sums you up -->
+          <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+            [One sentence about who you are and what you care about.]
+          </p>
+        </div>
+
+        <div
+          class="mt-16 grid gap-10 md:grid-cols-12 md:gap-8 lg:mt-24"
+          data-reveal-group
         >
-          About me
-        </h2>
-        <div class="grid items-center gap-12 md:grid-cols-2">
-          <div class="reveal flex justify-center" data-reveal="about-image">
+          <!-- Todo: your photo, 4:5 portrait (e.g. 1200 × 1500 px) -->
+          <div
+            class="overflow-hidden bg-placeholder md:col-span-5 lg:col-span-4 lg:col-start-4"
+            data-reveal="about-image"
+          >
             <img
-              class="w-full max-w-xs rounded-2xl shadow-2xl shadow-ink/30"
-              src="/src/assets/profile.jpg"
+              class="aspect-4/5 w-full object-cover"
+              src="/src/assets/avatar-placeholder.svg"
               alt="Profile picture"
-              width="300"
-              height="300"
+              width="1200"
+              height="1500"
+              loading="lazy"
             />
           </div>
           <div
-            class="reveal flex flex-col items-center text-center md:items-start md:text-left"
-            data-reveal="about-info"
+            class="flex flex-col items-start gap-6 md:col-span-7 md:self-end lg:col-span-4 lg:col-start-9"
+            data-reveal="about-text"
           >
-            <p class="mb-4 max-w-prose text-lg leading-relaxed">
+            <p class="text-muted">
               This is where you can describe about yourself. The more you
               describe about yourself, the more chances you have!
             </p>
-            <p class="mb-8 max-w-prose text-lg leading-relaxed">
+            <p class="text-muted">
               Extra Information about you! like hobbies and your goals.
             </p>
             <a
-              class="btn btn-light"
+              class="btn btn-brand mt-2"
               href="/assets/resume.pdf"
               target="_blank"
               rel="noreferrer"
@@ -111,36 +126,65 @@
     <!-- /END About Section -->
 
     <!-- **** Projects Section **** -->
-    <section
-      id="projects"
-      class="bg-white px-6 pt-20 pb-20 lg:-mt-40 lg:pt-60 lg:pb-60"
-    >
-      <div class="mx-auto max-w-6xl">
-        <h2
-          class="reveal mb-14 text-center text-4xl font-extrabold tracking-tight md:text-5xl"
-          data-reveal="section-title"
-        >
-          Projects
-        </h2>
+    <section id="projects" class="px-6 pb-24 md:px-10 lg:px-16 lg:pb-40">
+      <div class="mx-auto max-w-7xl border-t border-line pt-24 lg:pt-40">
+        <div class="grid gap-6 lg:grid-cols-12 lg:gap-8" data-reveal-group>
+          <h2
+            class="text-caption uppercase lg:col-span-3"
+            data-reveal="section-label"
+          >
+            <span class="text-muted">(02)</span> Projects
+          </h2>
+          <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+            A selection of recent work, from idea to deploy.
+          </p>
+        </div>
 
-        <div class="space-y-20 lg:space-y-32">
+        <div class="mt-16 space-y-24 lg:mt-24 lg:space-y-40">
           <!-- Notice: each <article> is a project -->
-          <article class="grid items-center gap-10 lg:grid-cols-12">
+          <article
+            class="group/project grid gap-8 lg:grid-cols-12 lg:items-end"
+            data-reveal-group
+          >
+            <!-- Todo: project screenshot, 16:10 (e.g. 1600 × 1000 px or larger) -->
+            <a
+              class="group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+              href="#!"
+              target="_blank"
+              rel="noreferrer"
+              data-reveal="project-image"
+            >
+              <img
+                class="aspect-16/10 w-full object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+                src="/src/assets/project-placeholder.svg"
+                width="1600"
+                height="1000"
+                alt="Project Title 0 screenshot"
+                loading="lazy"
+              />
+            </a>
             <div
-              class="reveal text-left lg:col-span-5"
+              class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
               data-reveal="project-text"
             >
-              <h3 class="mb-4 text-2xl font-extrabold md:text-3xl">
+              <p class="text-caption text-muted uppercase">2026</p>
+              <h3 class="text-3xl/tight font-medium tracking-tight">
                 Project Title 0
               </h3>
-              <p class="mb-8 leading-relaxed text-body">
+              <p class="text-muted">
                 Describe the project being very specific, you can use the
                 Twitter standard: no more than 280 characters: complement the
                 information: the skills learned or reinforced in its realization
                 and how you faced it, prove to be proactive in the search for
                 solutions.
               </p>
-              <div class="flex flex-wrap items-center gap-4">
+              <!-- Todo: the tools you used -->
+              <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+                <li>HTML</li>
+                <li>Tailwind CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap items-center gap-6">
                 <a
                   class="btn btn-brand"
                   href="#!"
@@ -149,7 +193,7 @@
                   >See Live</a
                 >
                 <a
-                  class="px-2 py-3 font-semibold text-primary underline-offset-4 hover:underline"
+                  class="link-underline font-medium"
                   href="#!"
                   target="_blank"
                   rel="noreferrer"
@@ -157,50 +201,50 @@
                 >
               </div>
             </div>
-            <div class="reveal lg:col-span-7" data-reveal="project-image">
-              <a
-                class="block rounded-2xl"
-                href="#!"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div
-                  class="js-tilt overflow-hidden rounded-2xl shadow-xl ring-1 shadow-ink/10 ring-ink/5"
-                  data-tilt
-                  data-tilt-max="4"
-                  data-tilt-glare="true"
-                  data-tilt-max-glare="0.5"
-                >
-                  <img
-                    class="block w-full"
-                    src="/src/assets/project.jpg"
-                    width="3520"
-                    height="1980"
-                    alt="Project Title 0 screenshot"
-                  />
-                </div>
-              </a>
-            </div>
           </article>
           <!-- /END Project -->
 
           <!-- Notice: each <article> is a project -->
-          <article class="grid items-center gap-10 lg:grid-cols-12">
+          <article
+            class="group/project grid gap-8 lg:grid-cols-12 lg:items-end"
+            data-reveal-group
+          >
+            <a
+              class="group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+              href="#!"
+              target="_blank"
+              rel="noreferrer"
+              data-reveal="project-image"
+            >
+              <img
+                class="aspect-16/10 w-full object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+                src="/src/assets/project-placeholder.svg"
+                width="1600"
+                height="1000"
+                alt="Project Title 1 screenshot"
+                loading="lazy"
+              />
+            </a>
             <div
-              class="reveal text-left lg:col-span-5"
+              class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
               data-reveal="project-text"
             >
-              <h3 class="mb-4 text-2xl font-extrabold md:text-3xl">
+              <p class="text-caption text-muted uppercase">2026</p>
+              <h3 class="text-3xl/tight font-medium tracking-tight">
                 Project Title 1
               </h3>
-              <p class="mb-8 leading-relaxed text-body">
+              <p class="text-muted">
                 Demonstrate in this description the skills of a programmer: such
                 as having commitment, having perseverance and accepting
                 alternative solutions. Remember that being a portfolio you are
                 not selling the project, you are selling yourself, it reflects
                 the resources used: Frameworks, libraries, platforms, etc.
               </p>
-              <div class="flex flex-wrap items-center gap-4">
+              <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+                <li>React</li>
+                <li>Node.js</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap items-center gap-6">
                 <a
                   class="btn btn-brand"
                   href="#!"
@@ -209,57 +253,57 @@
                   >See Live</a
                 >
                 <a
-                  class="px-2 py-3 font-semibold text-primary underline-offset-4 hover:underline"
+                  class="link-underline font-medium"
                   href="#!"
                   target="_blank"
                   rel="noreferrer"
                   >Source Code</a
                 >
               </div>
-            </div>
-            <div class="reveal lg:col-span-7" data-reveal="project-image">
-              <a
-                class="block rounded-2xl"
-                href="#!"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div
-                  class="js-tilt overflow-hidden rounded-2xl shadow-xl ring-1 shadow-ink/10 ring-ink/5"
-                  data-tilt
-                  data-tilt-max="4"
-                  data-tilt-glare="true"
-                  data-tilt-max-glare="0.5"
-                >
-                  <img
-                    class="block w-full"
-                    src="/src/assets/project.jpg"
-                    width="3520"
-                    height="1980"
-                    alt="Project Title 1 screenshot"
-                  />
-                </div>
-              </a>
             </div>
           </article>
           <!-- /END Project -->
 
           <!-- Notice: each <article> is a project -->
-          <article class="grid items-center gap-10 lg:grid-cols-12">
+          <article
+            class="group/project grid gap-8 lg:grid-cols-12 lg:items-end"
+            data-reveal-group
+          >
+            <a
+              class="group block overflow-hidden bg-placeholder lg:col-span-7 lg:group-even/project:col-start-6"
+              href="#!"
+              target="_blank"
+              rel="noreferrer"
+              data-reveal="project-image"
+            >
+              <img
+                class="aspect-16/10 w-full object-cover transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]"
+                src="/src/assets/project-placeholder.svg"
+                width="1600"
+                height="1000"
+                alt="Project Title 2 screenshot"
+                loading="lazy"
+              />
+            </a>
             <div
-              class="reveal text-left lg:col-span-5"
+              class="flex flex-col items-start gap-4 lg:col-span-4 lg:col-start-9 lg:group-even/project:col-start-1 lg:group-even/project:row-start-1"
               data-reveal="project-text"
             >
-              <h3 class="mb-4 text-2xl font-extrabold md:text-3xl">
+              <p class="text-caption text-muted uppercase">2026</p>
+              <h3 class="text-3xl/tight font-medium tracking-tight">
                 Project Title 2
               </h3>
-              <p class="mb-8 leading-relaxed text-body">
+              <p class="text-muted">
                 If the project was collaborative, reflect it in this
                 description, that will demonstrate communication and/or
                 leadership skills. Additionally, if you made use of the mastery
                 of a second language, it will reflect on you professionalism.
               </p>
-              <div class="flex flex-wrap items-center gap-4">
+              <ul class="flex flex-wrap gap-x-4 gap-y-1 text-caption uppercase">
+                <li>Vue</li>
+                <li>Firebase</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap items-center gap-6">
                 <a
                   class="btn btn-brand"
                   href="#!"
@@ -268,37 +312,13 @@
                   >See Live</a
                 >
                 <a
-                  class="px-2 py-3 font-semibold text-primary underline-offset-4 hover:underline"
+                  class="link-underline font-medium"
                   href="#!"
                   target="_blank"
                   rel="noreferrer"
                   >Source Code</a
                 >
               </div>
-            </div>
-            <div class="reveal lg:col-span-7" data-reveal="project-image">
-              <a
-                class="block rounded-2xl"
-                href="#!"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div
-                  class="js-tilt overflow-hidden rounded-2xl shadow-xl ring-1 shadow-ink/10 ring-ink/5"
-                  data-tilt
-                  data-tilt-max="4"
-                  data-tilt-glare="true"
-                  data-tilt-max-glare="0.5"
-                >
-                  <img
-                    class="block w-full"
-                    src="/src/assets/project.jpg"
-                    width="3520"
-                    height="1980"
-                    alt="Project Title 2 screenshot"
-                  />
-                </div>
-              </a>
             </div>
           </article>
           <!-- /END Project -->
@@ -310,121 +330,41 @@
     <!-- **** Contact Section **** -->
     <section
       id="contact"
-      class="on-brand bg-brand px-6 py-24 text-center text-white lg:-mt-40 lg:pt-60 lg:pb-40 lg:[clip-path:polygon(0_15vh,100%_0,100%_100%,0_100%)]"
+      class="on-dark bg-ink px-6 py-24 text-paper md:px-10 lg:px-16 lg:py-40"
     >
-      <div class="mx-auto max-w-3xl">
+      <div
+        class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-12 lg:gap-8"
+        data-reveal-group
+      >
         <h2
-          class="reveal mb-10 text-4xl font-extrabold tracking-tight md:text-5xl"
-          data-reveal="section-title"
+          class="text-caption uppercase lg:col-span-3"
+          data-reveal="section-label"
         >
-          Contact
+          <span class="text-paper/60">(03)</span> Contact
         </h2>
-        <div class="reveal" data-reveal="contact">
-          <p class="mb-10 text-xl md:text-2xl">
-            [Put your call to action here]
-          </p>
-          <a
-            class="btn btn-light text-xl md:text-2xl"
-            href="mailto:example@email.com"
+        <p class="text-heading lg:col-span-9" data-reveal="section-intro">
+          [Put your call to action here]
+        </p>
+        <p class="mt-6 lg:col-span-9 lg:col-start-4" data-reveal="contact-cta">
+          <a class="btn btn-light text-lg" href="mailto:example@email.com"
             >Call to Action</a
           >
-        </div>
+        </p>
       </div>
     </section>
     <!-- /END Contact Section -->
 
     <!-- **** Footer Section **** -->
     <!-- Icons: Font Awesome Free by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) -->
-    <footer class="bg-night px-6 py-12 text-center text-white">
-      <div class="mx-auto max-w-6xl">
-        <a
-          class="inline-block p-2 transition-transform duration-200 hover:-translate-y-0.5"
-          href="#top"
-          aria-label="Back to top"
-        >
-          <svg
-            class="size-6"
-            viewBox="0 0 448 512"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M201.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 173.3 54.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"
-            />
-          </svg>
-        </a>
-
-        <!-- Todo: put your social profile links in each href -->
-        <ul class="mt-6 flex justify-center gap-4">
-          <li>
-            <a
-              class="flex size-12 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5"
-              href="#!"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X (Twitter)"
-            >
-              <svg
-                class="size-7"
-                viewBox="0 0 448 512"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"
-                />
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a
-              class="flex size-12 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5"
-              href="#!"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <svg
-                class="size-7"
-                viewBox="0 0 448 512"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"
-                />
-              </svg>
-            </a>
-          </li>
-          <li>
-            <a
-              class="flex size-12 items-center justify-center transition-transform duration-200 hover:-translate-y-0.5"
-              href="#!"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <svg
-                class="size-7"
-                viewBox="0 0 512 512"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
-                />
-              </svg>
-            </a>
-          </li>
-        </ul>
-
-        <hr class="mx-auto my-6 w-1/2 border-white/15" />
-
+    <footer class="on-dark bg-ink px-6 pb-10 text-paper md:px-10 lg:px-16">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-8 border-t border-paper/15 pt-8 md:flex-row md:items-center md:justify-between"
+      >
         <!-- Notice: if you want to give me some credit, it will be huge for me! if not, put your data on it -->
-        <p class="text-sm text-white/60">
-          © 2021 - Template developed by
+        <p class="text-sm text-paper/60">
+          © 2026 - Template developed by
           <a
-            class="underline-offset-4 transition-colors hover:text-primary hover:underline"
+            class="link-underline text-paper"
             href="https://github.com/cobiwave"
             target="_blank"
             rel="noreferrer"
@@ -432,28 +372,111 @@
           >
         </p>
 
-        <!-- TO DO: remove this entire paragraph once you finish your portfolio -->
-        <p class="mt-6">
+        <div class="flex items-center gap-2">
+          <!-- Todo: put your social profile links in each href -->
+          <ul class="flex gap-1">
+            <li>
+              <a
+                class="flex size-11 items-center justify-center text-paper/60 transition-colors hover:text-paper"
+                href="#!"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="X (Twitter)"
+              >
+                <svg
+                  class="size-5"
+                  viewBox="0 0 448 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="flex size-11 items-center justify-center text-paper/60 transition-colors hover:text-paper"
+                href="#!"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  class="size-5"
+                  viewBox="0 0 448 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                class="flex size-11 items-center justify-center text-paper/60 transition-colors hover:text-paper"
+                href="#!"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+              >
+                <svg
+                  class="size-5"
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+
           <a
-            class="github-button"
-            href="https://github.com/cobiwave/simplefolio/fork"
-            data-icon="octicon-repo-forked"
-            data-size="large"
-            data-show-count="true"
-            aria-label="Fork cobiwave/simplefolio on GitHub"
-            >Fork</a
+            class="flex size-11 items-center justify-center rounded-full border border-paper/15 transition-colors hover:border-paper"
+            href="#top"
+            aria-label="Back to top"
           >
-          <a
-            class="github-button"
-            href="https://github.com/cobiwave/simplefolio"
-            data-icon="octicon-star"
-            data-size="large"
-            data-show-count="true"
-            aria-label="Star cobiwave/simplefolio on GitHub"
-            >Star</a
-          >
-        </p>
+            <svg
+              class="size-4"
+              viewBox="0 0 448 512"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M201.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 173.3 54.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"
+              />
+            </svg>
+          </a>
+        </div>
       </div>
+
+      <!-- TO DO: remove this entire paragraph once you finish your portfolio -->
+      <p class="mx-auto mt-8 max-w-7xl">
+        <a
+          class="github-button"
+          href="https://github.com/cobiwave/simplefolio/fork"
+          data-icon="octicon-repo-forked"
+          data-size="large"
+          data-show-count="true"
+          aria-label="Fork cobiwave/simplefolio on GitHub"
+          >Fork</a
+        >
+        <a
+          class="github-button"
+          href="https://github.com/cobiwave/simplefolio"
+          data-icon="octicon-star"
+          data-size="large"
+          data-show-count="true"
+          aria-label="Star cobiwave/simplefolio on GitHub"
+          >Star</a
+        >
+      </p>
     </footer>
     <!-- /END Footer Section -->
   </body>

@@ -1,41 +1,48 @@
 @import "tailwindcss";
 
-/* Design tokens: change colors and fonts here. */
+/* Design tokens: change colors, fonts and type sizes here. */
 @theme {
-  --color-primary: #02aab0;
-  --color-secondary: #00cdac;
-  --color-ink: #272341;
-  --color-body: #4b4763;
-  --color-night: #24212f;
-  --color-mist: #d2d2d2;
+  --color-paper: #f4f4f1; /* page background */
+  --color-ink: #111111; /* text, dark sections */
+  --color-muted: #6e6e6a; /* secondary text */
+  --color-line: #d6d6d0; /* dividers */
+  --color-placeholder: #e3e3de; /* behind images while they load */
 
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale: text-caption, text-heading, text-display. */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.08em;
+  --text-heading: clamp(2rem, 1.25rem + 3vw, 4rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.03em;
+  --text-display: clamp(2.75rem, 1.5rem + 6vw, 7.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.04em;
 
   --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-@utility bg-brand {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-secondary) 100%
-  );
-}
+/* Underline that draws in from the left on hover and leaves to the right. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.6s var(--ease-out-expo);
 
-@utility text-gradient {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-primary) 0%,
-    var(--color-secondary) 100%
-  );
-  background-clip: text;
-  color: transparent;
+  &:hover,
+  &:focus-visible {
+    background-position: 0% 100%;
+    background-size: 100% 1px;
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scrollbar-color: var(--color-mist) #f1f1f1;
+    scrollbar-color: var(--color-line) var(--color-paper);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -44,85 +51,119 @@
     }
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 4px;
-    border-radius: 2px;
+  /* Smooth scrolling (Lenis, see scrollAnimations.js). Lenis does the easing,
+     so the browser's own smooth scroll is turned off while it runs. */
+  html.lenis {
+    scroll-behavior: auto;
   }
 
-  /* Focus ring stays visible on the teal sections. */
-  .on-brand :focus-visible {
-    outline-color: white;
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  /* Add data-lenis-prevent to boxes that scroll on their own (code, modals). */
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+
+  /* Focus ring stays visible on the dark sections. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-paper);
   }
 
   /* Hidden until GSAP reveals it. Only when JS runs (see index.html). */
-  .js .reveal {
+  .js [data-reveal] {
     visibility: hidden;
+  }
+
+  /*
+    Word masks made by the "words" reveal (src/scripts/scrollAnimations.js).
+    Extra room so letter edges and descenders (g, y, p) aren't clipped; the
+    negative margins cancel it, so the layout doesn't move.
+  */
+  .split-word-mask {
+    padding-inline: 0.1em;
+    margin-inline: -0.1em;
+    padding-block-end: 0.1em;
+    margin-block-end: -0.1em;
   }
 }
 
 @layer components {
+  /*
+    Pill button: on hover its colors invert, filling from the bottom up.
+    Each variant sets --btn-bg and --btn-fg.
+  */
   .btn {
     position: relative;
     isolation: isolate;
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    font-weight: 600;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.875rem 1.5rem;
+    font-weight: 500;
     line-height: 1;
-    border: 2px solid;
+    color: var(--btn-fg);
+    background-color: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+    border-radius: 9999px;
     transition: color 0.6s var(--ease-out-expo);
 
     &::after {
       content: "";
       position: absolute;
       inset: 0;
-      width: 0;
       z-index: -1;
-      transition: width 0.3s var(--ease-out-expo);
+      background-color: var(--btn-fg);
+      transform: translateY(101%);
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--btn-bg);
     }
 
     &:hover::after,
     &:focus-visible::after {
-      width: 100%;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transition: none;
+      }
     }
   }
 
-  /* Gradient outline, fills with the gradient on hover. Use on light backgrounds. */
+  /* Dark button. Use on light backgrounds. */
   .btn-brand {
-    color: var(--color-primary);
-    border-image: linear-gradient(
-        135deg,
-        var(--color-primary),
-        var(--color-secondary)
-      )
-      1;
-
-    &::after {
-      background-image: linear-gradient(
-        135deg,
-        var(--color-primary),
-        var(--color-secondary)
-      );
-    }
-
-    &:hover,
-    &:focus-visible {
-      color: white;
-    }
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
   }
 
-  /* White outline, fills with white on hover. Use on the teal sections. */
+  /* Light button. Use on the dark sections. */
   .btn-light {
-    color: white;
-    border-color: white;
-
-    &::after {
-      background-color: white;
-    }
-
-    &:hover,
-    &:focus-visible {
-      color: var(--color-primary);
-    }
+    --btn-bg: var(--color-paper);
+    --btn-fg: var(--color-ink);
   }
 }

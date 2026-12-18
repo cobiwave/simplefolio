@@ -3,23 +3,21 @@
 ## A minimal portfolio template for Developers!
 
 <h2 align="center">
-  <img src="https://github.com/cobiwave/gatsby-simplefolio/blob/master/examples/example.gif" alt="Simplefolio" width="600px" />
+  <img src="https://github.com/cobiwave/simplefolio/blob/master/examples/example.gif" alt="Simplefolio" width="600px" />
   <br>
 </h2>
 
-## Features
-
-⚡️ Modern UI design + scroll reveal animations with GSAP\
-⚡️ One page layout\
-⚡️ Styled with Tailwind CSS v4, no Sass needed\
-⚡️ Fully responsive and accessible (keyboard focus, reduced motion)\
-⚡️ Valid HTML5 & CSS3\
-⚡️ Built with Vite\
-⚡️ Well organized documentation
-
 To view the demo: **[click here](https://the-simplefolio.netlify.app/)**
 
----
+## Features
+
+⚡️ Editorial one-page design in black and white\
+⚡️ Scroll animations with GSAP: every element rises into view, in sequence\
+⚡️ Styled with Tailwind CSS v4: no Sass, no config file\
+⚡️ Fully responsive, from phones to large screens\
+⚡️ Accessible: keyboard focus styles, image `alt` text, reduced-motion support\
+⚡️ Built with Vite: instant reload while you edit, small production build\
+⚡️ No framework: plain HTML, CSS and JavaScript you can read and change
 
 ## Why do you need a portfolio? ☝️
 
@@ -27,171 +25,169 @@ To view the demo: **[click here](https://the-simplefolio.netlify.app/)**
 - Increases your visibility and online presence
 - Shows you're more than just a resume
 
-## Getting Started 🚀
+---
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+## Getting Started 🚀
 
 ### Prerequisites 📋
 
-You'll need [Git](https://git-scm.com) and [Node.js](https://nodejs.org/en/download/) 22 or higher (which comes with [npm](http://npmjs.com)) installed on your computer. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm use` to switch to the version in `.nvmrc`.
+Install these on your computer first:
+
+- [Git](https://git-scm.com), to download the project.
+- [Node.js](https://nodejs.org/en/download/) 24, which includes [npm](https://www.npmjs.com/). The exact version is in the `.nvmrc` file. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and then `nvm use` inside the project folder to switch to it.
+
+To check that they are installed, run `git --version` and `node --version` in your terminal.
+
+### Installation 🔧
+
+1. Get your own copy of the code. Either click **Fork** on [GitHub](https://github.com/cobiwave/simplefolio) and clone your fork, or clone this repository and disconnect it from the original:
+
+   ```bash
+   git clone https://github.com/cobiwave/simplefolio
+   cd simplefolio
+   git remote remove origin
+   ```
+
+2. Install the dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open [http://localhost:5173](http://localhost:5173) in your browser. Every time you save a file, the page reloads with your changes.
+
+### Commands
+
+| Command           | What it does                                                |
+| ----------------- | ----------------------------------------------------------- |
+| `npm run dev`     | Start the development server at `http://localhost:5173`     |
+| `npm run build`   | Build the final site into the `dist/` folder                |
+| `npm run preview` | Serve the `dist/` folder at `http://localhost:4173` to test |
+| `npm run format`  | Format every file with Prettier                             |
 
 ---
 
-## How To Use 🔧
-
-From your command line, first clone Simplefolio:
-
-```bash
-# Clone the repository
-$ git clone https://github.com/cobiwave/simplefolio
-
-# Move into the new-version directory
-$ cd simplefolio/new-version
-
-# Remove the current origin repository
-$ git remote remove origin
-```
-
-Then install the dependencies and start the development server:
-
-```bash
-# Install dependencies
-$ npm install
-
-# Start the development server
-$ npm run dev
-```
-
-Once your server has started, go to `http://localhost:5173/` to see the portfolio locally. Changes to the HTML, CSS and JS reload instantly.
-
-Other commands:
-
-| Command           | What it does                                   |
-| ----------------- | ---------------------------------------------- |
-| `npm run dev`     | Start the development server                   |
-| `npm run build`   | Build the production site into `dist/`         |
-| `npm run preview` | Serve the production build locally to check it |
-| `npm run format`  | Format all files with Prettier                 |
-
-<h2 align="center">
-  <img src="https://github.com/cobiwave/gatsby-simplefolio/blob/master/examples/example.png" alt="Simplefolio" width="100%">
-</h2>
-
----
-
-## Project structure
+## Project Structure 📁
 
 ```
-index.html                  # All the content of your portfolio
-public/assets/resume.pdf    # Your resume (files linked with <a> go in public/)
+index.html                  # All the content of your portfolio: edit this first
+public/
+└── assets/resume.pdf       # Your resume (files opened with a link go in public/)
 src/
-├── assets/                 # Images: profile picture, project screenshots, favicon
-├── styles.css              # Tailwind import, theme colors and fonts, button styles
-├── main.js                 # Entry point
-├── data/animationConfig.js # Which elements animate on scroll, and how
-└── scripts/                # Scroll animations (GSAP) and tilt effect
+├── assets/                 # Images: your photo, project screenshots, favicon
+├── styles.css              # Colors, fonts, text sizes and button styles
+├── main.js                 # Entry point: starts the animations
+├── data/animationConfig.js # Which elements animate, and how
+└── scripts/                # The animation code (GSAP)
 ```
 
-## Template Instructions:
+Most of your work happens in `index.html`. Look for the `Todo` comments: each one marks something to replace with your own information.
 
-### Step 1 - STRUCTURE
+---
 
-Open `index.html` and put your information. Look for the `Todo` comments. There are 5 sections:
+## Make It Yours ✏️
 
-### (1) Hero Section
+### Step 1 - Content
 
-- In the `<h1>`, put your custom portfolio title. The `text-gradient` class paints text with the theme gradient.
-- In the `<a>`, put your custom button label.
+Open `index.html`. The page has 5 sections, in this order:
+
+#### (1) Hero
+
+The first screen. Replace `Your Name` with your name and `the Unknown Developer` with your title.
 
 ```html
-<h1 class="reveal ..." data-reveal="hero-title">
-  Hi, my name is <span class="text-gradient">Your Name</span>
+<h1 class="..." data-reveal="hero-title">
+  Hi, my name is Your Name
   <br />
   I'm the Unknown Developer.
 </h1>
-<p class="reveal" data-reveal="hero-cta">
-  <a class="btn btn-brand ..." href="#about">Know more</a>
+<p data-reveal="hero-cta">
+  <a class="btn btn-brand text-lg" href="#about">Know more</a>
 </p>
 ```
 
-### (2) About Section
+#### (2) About
 
-- In the `<img>`, set `src` to your profile picture. Put the picture inside `src/assets/` and reference it as `/src/assets/your-picture.jpg`.
-- In the `<p>` tags, write about yourself. Two paragraphs work best, three at most.
-- Put your resume at `public/assets/resume.pdf`. The "View Resume" button already links to `/assets/resume.pdf`.
+- Replace the big sentence under "About me" with one sentence that sums you up.
+- Write about yourself in the two `<p>` tags next to the photo. Two or three short paragraphs work best.
+- Replace the photo (see [Images](#images) below).
+- Replace `public/assets/resume.pdf` with your resume, keeping the same name. The "View Resume" button already links to it.
 
 ```html
 <img
-  class="w-full max-w-xs rounded-2xl ..."
-  src="/src/assets/profile.jpg"
+  class="aspect-4/5 w-full object-cover"
+  src="/src/assets/avatar-placeholder.svg"
   alt="Profile picture"
+  width="1200"
+  height="1500"
+  loading="lazy"
 />
-...
-<p class="mb-4 max-w-prose text-lg leading-relaxed">
-  This is where you can describe about yourself...
-</p>
-...
-<a class="btn btn-light" href="/assets/resume.pdf" target="_blank">
-  View Resume
-</a>
 ```
 
-### (3) Projects Section
+#### (3) Projects
 
-- Each project is an `<article>`. Copy one to add a project, delete one to remove it.
-- In the `<h3>`, put your project title, and in the `<p>`, its description.
-- In the "See Live" `<a>`, put your project URL. In the "Source Code" `<a>`, put your repository URL.
-- In the image `<a>`, put your project URL again, and set the `<img>` `src` to your screenshot inside `src/assets/`. Recommended size: 1366 x 767.
+Each project is one `<article>`. To add a project, copy a whole `<article>` (from `<!-- Notice -->` to `<!-- /END Project -->`) and paste it below. To remove one, delete it.
+
+In each project, change:
+
+- The year, the title in the `<h3>` and the description in the `<p>`.
+- The tools you used, one per `<li>`.
+- The `href` of "See Live" (your live site) and "Source Code" (your repository). The image links to your live site too, so change its `href` as well.
+- The screenshot (see [Images](#images) below) and its `alt` text.
 
 ```html
-<article class="grid items-center gap-10 lg:grid-cols-12">
-  <div class="reveal text-left lg:col-span-5" data-reveal="project-text">
+<article class="..." data-reveal-group>
+  <a class="..." href="#!" target="_blank" data-reveal="project-image">
+    <img src="/src/assets/project-placeholder.svg" alt="..." ... />
+  </a>
+  <div class="..." data-reveal="project-text">
+    <p class="...">2026</p>
     <h3 class="...">Project Title</h3>
-    <p class="...">Describe the project...</p>
-    <div class="flex flex-wrap items-center gap-4">
+    <p class="text-muted">Describe the project...</p>
+    <ul class="...">
+      <li>HTML</li>
+      <li>Tailwind CSS</li>
+    </ul>
+    <div class="...">
       <a class="btn btn-brand" href="#!" target="_blank">See Live</a>
-      <a class="..." href="#!" target="_blank">Source Code</a>
+      <a class="link-underline ..." href="#!" target="_blank">Source Code</a>
     </div>
-  </div>
-  <div class="reveal lg:col-span-7" data-reveal="project-image">
-    <a class="block rounded-2xl" href="#!" target="_blank">
-      <div
-        class="js-tilt ..."
-        data-tilt
-        data-tilt-max="4"
-        data-tilt-glare="true"
-      >
-        <img class="block w-full" src="/src/assets/project.jpg" alt="..." />
-      </div>
-    </a>
   </div>
 </article>
 ```
 
-### (4) Contact Section
+Tip for the description: be specific. Say what the project does, what you built, which tools you used and what you learned, in about 280 characters.
 
-- In the `<p>`, write a call-to-action message.
-- In the `<a>`, put your email address in `href` (keep the `mailto:` prefix).
+#### (4) Contact
+
+Write your call to action in the big `<p>`, and put your email address in the button's `href`. Keep the `mailto:` at the start, so the button opens the visitor's email app.
 
 ```html
-<div class="reveal" data-reveal="contact">
-  <p class="...">[Put your call to action here]</p>
-  <a class="btn btn-light ..." href="mailto:example@email.com"
+<p class="text-heading ..." data-reveal="section-intro">
+  [Put your call to action here]
+</p>
+<p class="..." data-reveal="contact-cta">
+  <a class="btn btn-light text-lg" href="mailto:example@email.com"
     >Call to Action</a
   >
-</div>
+</p>
 ```
 
-### (5) Footer Section
+#### (5) Footer
 
-- Put your social media URLs in the `href` of each `<a>` inside the `<ul>`.
-- Icons are inline SVGs. To add a different network, copy an `<li>`, change its `aria-label`, and replace the `<svg>` with the icon you want, for example from [Font Awesome](https://fontawesome.com/search?o=r&ic=free&s=brands) or [Simple Icons](https://simpleicons.org/). Keep `fill="currentColor"` so it stays white.
+Put your profile URLs in the `href` of each social link. To add another network, copy an `<li>`, change its `aria-label` (screen readers read it out loud), and replace the `<svg>` with the icon you want from [Font Awesome](https://fontawesome.com/search?o=r&ic=free&s=brands) or [Simple Icons](https://simpleicons.org/). Keep `fill="currentColor"` so the icon takes the text color.
 
 ```html
 <li>
   <a class="..." href="#!" target="_blank" aria-label="GitHub">
     <svg
-      class="size-7"
+      class="size-5"
       viewBox="0 0 512 512"
       fill="currentColor"
       aria-hidden="true"
@@ -202,83 +198,119 @@ Open `index.html` and put your information. Look for the `Todo` comments. There 
 </li>
 ```
 
-### Step 2 - STYLES
+Once you finish, delete the "Fork" and "Star" GitHub buttons at the bottom of the footer, and the `buttons.github.io` script in the `<head>`. Both are marked with a `Todo`.
 
-Change the color theme of the website (choose 2 colors to create a gradient).
+#### Page title and SEO
 
-Open `src/styles.css` and change `--color-primary` and `--color-secondary` in the `@theme` block. Every gradient, button and accent uses them. If you want some gradient inspiration, check [UI Gradients](https://uigradients.com/#BrightVault).
+At the top of `index.html`, inside `<head>`, change the `<title>`, the `keywords` and the `description`. They are what people see in the browser tab and in search results.
+
+### Images
+
+Put your images in `src/assets/` and point the `src` of each `<img>` to them, for example `/src/assets/me.jpg`. Vite optimizes everything in that folder when you build.
+
+| Image              | Ratio          | Recommended size                          |
+| ------------------ | -------------- | ----------------------------------------- |
+| Your photo         | 4:5 (portrait) | 1200 × 1500 px                            |
+| Project screenshot | 16:10          | 1600 × 1000 px, or 2880 × 1800 for retina |
+
+- Images with a different ratio are cropped to fit, so crop them yourself to choose what stays.
+- Update the `width` and `height` attributes to your image's real size. The browser uses them to reserve space, so the page doesn't jump while images load.
+- Prefer `.webp` or `.jpg` and keep each image under ~300 KB. [Squoosh](https://squoosh.app/) compresses and converts images for free.
+- Write an `alt` that describes the image, for people who use screen readers.
+- Until you have your own images, the template shows gray placeholders with the expected ratio.
+
+### Step 2 - Styles
+
+Colors, fonts and text sizes live in the `@theme` block at the top of `src/styles.css`:
 
 ```css
 @theme {
-  --color-primary: #02aab0;
-  --color-secondary: #00cdac;
-  --color-ink: #272341; /* headings */
-  --color-body: #4b4763; /* project descriptions */
-  --color-night: #24212f; /* footer */
+  --color-paper: #f4f4f1; /* page background */
+  --color-ink: #111111; /* text, dark sections */
+  --color-muted: #6e6e6a; /* secondary text */
+  --color-line: #d6d6d0; /* dividers */
+  --color-placeholder: #e3e3de; /* behind images while they load */
+
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   ...
 }
 ```
 
-To change the font, update `--font-sans` in the same block and the Google Fonts `<link>` in `index.html`.
+- **Colors:** change the hex values. Each `--color-*` becomes a Tailwind class: `--color-ink` gives you `text-ink`, `bg-ink`, `border-ink`...
+- **Fonts:** pick a font on [Google Fonts](https://fonts.google.com/), replace the font name in `--font-sans`, and replace the Google Fonts `<link>` in the `<head>` of `index.html` with the one Google gives you.
+- **Text sizes:** `text-caption`, `text-heading` and `text-display` grow with the screen width. Change their `clamp(min, preferred, max)` values to make them smaller or bigger.
 
-Everything else is styled with [Tailwind CSS](https://tailwindcss.com/docs) classes directly in `index.html`.
+Everything else is styled with [Tailwind CSS](https://tailwindcss.com/docs) classes directly in `index.html`. For example, `md:text-left` means "align left from medium screens up".
 
-### Step 3 - ANIMATIONS (optional)
+### Step 3 - Animations (optional)
 
-Elements with the `reveal` class fade in when you scroll to them, using [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/). Their `data-reveal` attribute links them to a setting in `src/data/animationConfig.js`, where you can change the delay and the direction each one comes from:
+When you scroll, elements rise into view one after another, using [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/). An element animates when it has a `data-reveal` attribute; its value is a name defined in `src/data/animationConfig.js`:
 
 ```js
-{ name: "project-image", delay: 0.3, origin: { desktop: "right", mobile: "bottom" } },
+export const reveals = {
+  "project-image": { effect: "image" },
+  "project-text": { effect: "stagger", delay: 0.3 },
+  ...
+};
 ```
 
-Visitors who turn on "reduce motion" in their system settings see all content right away, without animations.
+- **`effect`** is how the element comes in:
+  - `up`: fades in while rising.
+  - `stagger`: its children rise one after another.
+  - `words`: each word rises from behind a mask (for big titles).
+  - `image`: the image is revealed from the bottom up while it zooms out slightly.
+- **`delay`** is in seconds. Elements inside the same `data-reveal-group` play as one sequence when the group scrolls into view, and `delay` counts from the moment the previous one started. Above, a project's text starts 0.3 seconds after its image.
+
+To animate a new element, add `data-reveal="your-name"` to it in `index.html` and add `"your-name": { effect: "up" }` to `reveals`. The `motion` object in the same file sets the speed, easing and spacing shared by all animations.
+
+Visitors who turn on "reduce motion" in their system settings see all the content right away, without animations.
 
 ---
 
 ## Deployment 📦
 
-Once you finish your setup, you need to put your website online!
+Once your portfolio is ready, put it online.
 
-I highly recommend [Netlify](https://netlify.com) because it is super easy. Import your repository and Netlify reads the build settings from `netlify.toml` (`npm run build`, publishing `dist/`) and the Node version from `.nvmrc`.
+### Netlify (recommended)
 
-Any static host works too: run `npm run build` and upload the `dist/` folder.
+1. Push your project to a GitHub repository.
+2. Sign in to [Netlify](https://www.netlify.com/), click **Add new site → Import an existing project** and choose your repository.
+3. Click **Deploy**. Netlify reads the build settings from `netlify.toml` (`npm run build`, publishing `dist/`) and the Node version from `.nvmrc`, so there is nothing to configure.
 
-### Deploy to Netlify
+Every time you push to your main branch, Netlify publishes the new version.
 
-```bash
-# Build your project
-$ pnpm build
+### Any other host
 
-# The dist folder will contain your built site
-# Drag and drop it to Netlify or use the CLI
-```
+Run `npm run build` and upload the contents of the `dist/` folder to any static host (GitHub Pages, Vercel, Cloudflare Pages, an S3 bucket...). Run `npm run preview` first to check the final site locally.
 
-### Deploy to Vercel
+### About the included GitHub Actions workflow
 
-```bash
-# Install Vercel CLI
-$ npm i -g vercel
+`.github/workflows/deploy.yml` checks the formatting and builds the site on every push and pull request to `main`, then uploads `dist/` to an Amazon S3 bucket. If you deploy with Netlify, delete its `deploy` job (or the whole file). If you want to use it, replace `<example-bucket>` with your bucket name and add `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to your repository's secrets.
 
-# Deploy
-$ vercel
-```
+---
 
-## Technologies used 🛠️
+## Technologies Used 🛠️
 
-- [Vite](https://vite.dev/) - Build tool and dev server
-- [Tailwind CSS v4](https://tailwindcss.com/) - Utility-first CSS framework
-- [GSAP + ScrollTrigger](https://gsap.com/) - Scroll animations
-- [Vanilla-tilt.js](https://micku7zu.github.io/vanilla-tilt.js/) - Tilt effect on project images
-- [Font Awesome Free](https://fontawesome.com/) - Social icons (CC BY 4.0)
+- [Vite](https://vite.dev/): build tool and development server
+- [Tailwind CSS v4](https://tailwindcss.com/): utility-first CSS framework
+- [GSAP](https://gsap.com/) with ScrollTrigger and SplitText: scroll animations
+- [Inter Tight](https://fonts.google.com/specimen/Inter+Tight): font, from Google Fonts
+- [Font Awesome Free](https://fontawesome.com/): social icons (CC BY 4.0)
+- [Prettier](https://prettier.io/): code formatting
 
-## Authors
+## Other Versions 👥
+
+- [Gatsby Simplefolio](https://github.com/cobiwave/gatsby-simplefolio) by [Jacobo Martinez](https://github.com/cobiwave)
+- [Ember.js Simplefolio](https://github.com/sernadesigns/simplefolio-ember) by [Michael Serna](https://github.com/sernadesigns)
+
+## Author
 
 - **Jacobo Martinez** - [https://github.com/cobiwave](https://github.com/cobiwave)
 
 ## License 📄
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+This project is licensed under the MIT License. See the [LICENSE.md](LICENSE.md) file for details.
 
 ## Acknowledgments 🎁
 
-I was motivated to create this project because I wanted to contribute something useful for the dev community, thanks to [ZTM Community](https://github.com/zero-to-mastery) and [Andrei](https://github.com/aneagoie)
+I was motivated to create this project because I wanted to contribute on something useful for the dev community, thanks to [ZTM Community](https://github.com/zero-to-mastery) and [Andrei](https://github.com/aneagoie).
