@@ -34,9 +34,10 @@ To view the demo: **[click here](https://the-simplefolio.netlify.app/)**
 Install these on your computer first:
 
 - [Git](https://git-scm.com), to download the project.
-- [Node.js](https://nodejs.org/en/download/) 24, which includes [npm](https://www.npmjs.com/). The exact version is in the `.nvmrc` file. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and then `nvm use` inside the project folder to switch to it.
+- [Node.js](https://nodejs.org/en/download/) 24. The exact version is in the `.nvmrc` file. If you use [nvm](https://github.com/nvm-sh/nvm), run `nvm install` and then `nvm use` inside the project folder to switch to it.
+- [pnpm](https://pnpm.io/installation). The version is in the `packageManager` field of `package.json`; with Node's Corepack you can run `corepack enable` to get it automatically.
 
-To check that they are installed, run `git --version` and `node --version` in your terminal.
+To check that they are installed, run `git --version`, `node --version` and `pnpm --version` in your terminal.
 
 ### Installation 🔧
 
@@ -51,25 +52,25 @@ To check that they are installed, run `git --version` and `node --version` in yo
 2. Install the dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. Start the development server:
 
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 4. Open [http://localhost:5173](http://localhost:5173) in your browser. Every time you save a file, the page reloads with your changes.
 
 ### Commands
 
-| Command           | What it does                                                |
-| ----------------- | ----------------------------------------------------------- |
-| `npm run dev`     | Start the development server at `http://localhost:5173`     |
-| `npm run build`   | Build the final site into the `dist/` folder                |
-| `npm run preview` | Serve the `dist/` folder at `http://localhost:4173` to test |
-| `npm run format`  | Format every file with Prettier                             |
+| Command            | What it does                                                |
+| ------------------ | ----------------------------------------------------------- |
+| `pnpm run dev`     | Start the development server at `http://localhost:5173`     |
+| `pnpm run build`   | Build the final site into the `dist/` folder                |
+| `pnpm run preview` | Serve the `dist/` folder at `http://localhost:4173` to test |
+| `pnpm run format`  | Format every file with Prettier                             |
 
 ---
 
@@ -275,17 +276,17 @@ Once your portfolio is ready, put it online.
 
 1. Push your project to a GitHub repository.
 2. Sign in to [Netlify](https://www.netlify.com/), click **Add new site → Import an existing project** and choose your repository.
-3. Click **Deploy**. Netlify reads the build settings from `netlify.toml` (`npm run build`, publishing `dist/`) and the Node version from `.nvmrc`, so there is nothing to configure.
+3. Click **Deploy**. Netlify reads the build settings from `netlify.toml` (`pnpm run build`, publishing `dist/`) and the Node version from `.nvmrc`, so there is nothing to configure.
 
 Every time you push to your main branch, Netlify publishes the new version.
 
 ### Any other host
 
-Run `npm run build` and upload the contents of the `dist/` folder to any static host (GitHub Pages, Vercel, Cloudflare Pages, an S3 bucket...). Run `npm run preview` first to check the final site locally.
+Run `pnpm run build` and upload the contents of the `dist/` folder to any static host (GitHub Pages, Vercel, Cloudflare Pages, an S3 bucket...). Run `pnpm run preview` first to check the final site locally.
 
 ### About the included GitHub Actions workflow
 
-`.github/workflows/deploy.yml` checks the formatting and builds the site on every push and pull request to `main`, then uploads `dist/` to an Amazon S3 bucket. If you deploy with Netlify, delete its `deploy` job (or the whole file). If you want to use it, replace `<example-bucket>` with your bucket name and add `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to your repository's secrets.
+`.github/workflows/ci.yml` installs the dependencies with pnpm, checks the formatting with Prettier and builds the site on every push to `main` and on every pull request. It does not deploy anything: Netlify (or your host) publishes the site. If you rename your main branch, update `branches` in that file.
 
 ---
 
