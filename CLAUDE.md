@@ -4,12 +4,12 @@ One-page developer portfolio template. Static site: Vite 8 + Tailwind CSS 4 + GS
 
 ## Commands
 
-- `npm run dev`: dev server at http://localhost:5173
-- `npm run build`: production build into `dist/`
-- `npm run preview`: serve `dist/` at http://localhost:4173
-- `npm run format`: Prettier, including Tailwind class sorting. CI runs `prettier --check .` and fails on unformatted files.
+- `pnpm run dev`: dev server at http://localhost:5173
+- `pnpm run build`: production build into `dist/`
+- `pnpm run preview`: serve `dist/` at http://localhost:4173
+- `pnpm run format`: Prettier, including Tailwind class sorting. CI runs `prettier --check .` and fails on unformatted files.
 
-Node 24 (`.nvmrc`, pinned in `package.json` `engines`). Netlify reads `.nvmrc` and `netlify.toml`, so changing the Node version or output folder affects deploys.
+Node 24 (`.nvmrc`, pinned in `package.json` `engines`) and pnpm (version pinned in `package.json` `packageManager`; `pnpm-lock.yaml` is the lockfile). Netlify reads `.nvmrc` and `netlify.toml`, so changing the Node version or output folder affects deploys.
 
 ## Structure
 
@@ -34,5 +34,5 @@ Node 24 (`.nvmrc`, pinned in `package.json` `engines`). Netlify reads `.nvmrc` a
 
 ## Verifying a change
 
-1. `npm run build` passes with no warnings, and `npx prettier --check .` passes.
-2. `npm run preview` and check the page in a browser at ~390px, ~820px and ~1280px wide: every section shows, reveals fire once on scroll, `/assets/resume.pdf` opens, no console errors.
+1. `pnpm run build` passes with no warnings, and `pnpm exec prettier --check .` passes.
+2. `pnpm run preview` and check the page in a browser at ~390px, ~820px and ~1280px wide: every section shows, reveals fire once on scroll, `/assets/resume.pdf` opens, no console errors.
